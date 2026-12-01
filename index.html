@@ -75,6 +75,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .offers .sm{color:var(--muted);font-size:.78rem}
 .card.dream .name::after{content:" (stretch)";color:var(--muted);font-size:.8rem;font-family:var(--body)}
 .card.dream .pic{opacity:.85}
+.card.gotit .pic,.card.gotit .body,.card.gotit .offers{opacity:.55}
+.gotlabel{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--bg);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.card.gotit .tag{text-decoration:line-through}
 
 .edit-row{display:none;gap:8px;padding:0 16px 14px}
 body.editing .edit-row{display:flex}
@@ -169,6 +172,7 @@ footer{color:var(--muted);font-size:.82rem;display:grid;gap:4px}
       <button type="button" class="btn ghost" id="addOffer">+ Add another store</button>
     </fieldset>
     <label class="check"><input type="checkbox" id="fDream"> Mark as a stretch item</label>
+    <label class="check"><input type="checkbox" id="fGot"> Already got this (shows a label so nobody buys it twice)</label>
     <div class="actions">
       <button type="button" class="btn ghost" id="cancelBtn">Cancel</button>
       <button type="submit" class="btn solid" id="saveBtn">Save item</button>
@@ -179,7 +183,7 @@ footer{color:var(--muted);font-size:.82rem;display:grid;gap:4px}
 <div class="toast" id="toast" role="status" hidden=""><span id="toastMsg">Removed Tractive Cat GPS Tracker.</span><button id="undoBtn" type="button">Undo</button></div>
 
 <script id="seed" type="application/json">{
- "rev": 1796079512471,
+ "rev": 1796093312003,
  "items": [
   {
    "id": "cfatee",
@@ -378,133 +382,32 @@ footer{color:var(--muted);font-size:.82rem;display:grid;gap:4px}
    "nosave": true
   },
   {
-   "id": "disneyland",
-   "name": "Disneyland Tickets",
-   "detail": "1-day, 1-park ticket to Disneyland or California Adventure.",
-   "note": "Any date works. Weekdays are the cheapest.",
-   "nosave": true,
-   "img": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23eef1ee%22/%3E%3Cpath%20d%3D%22M30%2070%20H210%20V100%20A14%2014%200%200%200%20210%20128%20V170%20H30%20V128%20A14%2014%200%200%200%2030%20100%20Z%22%20fill%3D%22%23f2c230%22/%3E%3Cpath%20d%3D%22M160%2074%20V166%22%20stroke%3D%22%232a2208%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%205%22/%3E%3Cpath%20d%3D%22M62%20150%20V112%20H70%20V104%20H78%20V112%20H86%20V96%20L100%2080%20L114%2096%20V112%20H122%20V104%20H130%20V112%20H138%20V150%20Z%22%20fill%3D%22%231f6b4a%22/%3E%3Cpath%20d%3D%22M92%20150%20V132%20Q100%20122%20108%20132%20V150%20Z%22%20fill%3D%22%23f2c230%22/%3E%3Ctext%20x%3D%2295%22%20y%3D%22196%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2215%22%20fill%3D%22%231f6b4a%22%20letter-spacing%3D%222%22%3ETHEME%20PARK%3C/text%3E%3C/svg%3E",
-   "offers": [
-    {
-     "store": "Disneyland",
-     "price": 104.0,
-     "url": "https://disneyland.disney.go.com/tickets/",
-     "sm": "price depends on the date, $104 to $224"
-    },
-    {
-     "store": "Undercover Tourist",
-     "price": 104.0,
-     "url": "https://www.undercovertourist.com/anaheim/disneyland-resort/",
-     "sm": "authorized reseller, same date pricing"
-    }
-   ]
-  },
-  {
-   "id": "universal",
-   "name": "Universal Studios Hollywood Tickets",
-   "detail": "1-day general admission.",
-   "note": "Any date works.",
-   "nosave": true,
-   "img": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23eef1ee%22/%3E%3Cpath%20d%3D%22M30%2070%20H210%20V100%20A14%2014%200%200%200%20210%20128%20V170%20H30%20V128%20A14%2014%200%200%200%2030%20100%20Z%22%20fill%3D%22%23f2c230%22/%3E%3Cpath%20d%3D%22M160%2074%20V166%22%20stroke%3D%22%232a2208%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%205%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22120%22%20r%3D%2230%22%20fill%3D%22%231f6b4a%22/%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%22120%22%20rx%3D%2244%22%20ry%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%232a2208%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M80%20108%20Q100%20100%20120%20108%20M76%20124%20Q100%20130%20124%20122%22%20stroke%3D%22%23cfe6f5%22%20stroke-width%3D%223%22%20fill%3D%22none%22/%3E%3Ctext%20x%3D%2295%22%20y%3D%22196%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2215%22%20fill%3D%22%231f6b4a%22%20letter-spacing%3D%222%22%3ETHEME%20PARK%3C/text%3E%3C/svg%3E",
-   "offers": [
-    {
-     "store": "Undercover Tourist",
-     "price": 103.38,
-     "url": "https://www.undercovertourist.com/los-angeles/universal-studios-hollywood-resort/",
-     "sm": "1-day general admission, price varies by date"
-    },
-    {
-     "store": "Universal Studios Hollywood",
-     "price": 109.0,
-     "url": "https://www.universalstudioshollywood.com/web/en/us/theme-park-ticket-deals",
-     "sm": "buy 1 day get a 2nd free, visits by Dec 16"
-    }
-   ]
-  },
-  {
-   "id": "knotts",
-   "name": "Knott's Berry Farm Tickets",
-   "detail": "1-day park ticket.",
-   "note": "Any date works. Online is way cheaper than the gate.",
-   "nosave": true,
-   "img": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23eef1ee%22/%3E%3Cpath%20d%3D%22M30%2070%20H210%20V100%20A14%2014%200%200%200%20210%20128%20V170%20H30%20V128%20A14%2014%200%200%200%2030%20100%20Z%22%20fill%3D%22%23f2c230%22/%3E%3Cpath%20d%3D%22M160%2074%20V166%22%20stroke%3D%22%232a2208%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%205%22/%3E%3Cpath%20d%3D%22M50%20150%20Q70%20150%2080%20120%20Q90%2080%20110%2090%20Q128%20100%20112%20118%20Q98%20132%20120%20140%20Q136%20146%20150%20120%22%20stroke%3D%22%231f6b4a%22%20stroke-width%3D%226%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M60%20150%20V160%20M90%20112%20V160%20M130%20140%20V160%22%20stroke%3D%22%231f6b4a%22%20stroke-width%3D%223%22/%3E%3Ctext%20x%3D%2295%22%20y%3D%22196%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2215%22%20fill%3D%22%231f6b4a%22%20letter-spacing%3D%222%22%3ETHEME%20PARK%3C/text%3E%3C/svg%3E",
-   "offers": [
-    {
-     "store": "Knott's (Six Flags)",
-     "price": 65.0,
-     "url": "https://www.sixflags.com/knotts/daily-tickets",
-     "sm": "online from $65, $110 at the gate"
-    },
-    {
-     "store": "Getaway Today",
-     "price": 68.0,
-     "url": "https://www.getawaytoday.com/tickets/legoland-carlsbad/knotts-berry-farm/knottsberryfarmonedayticket"
-    }
-   ]
-  },
-  {
-   "id": "clippers",
-   "name": "Clippers Tickets",
-   "detail": "Any Clippers home game at Intuit Dome.",
-   "note": "Any seats, any game. Just want to be in the building.",
-   "nosave": true,
-   "img": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23eef1ee%22/%3E%3Cpath%20d%3D%22M30%2070%20H210%20V100%20A14%2014%200%200%200%20210%20128%20V170%20H30%20V128%20A14%2014%200%200%200%2030%20100%20Z%22%20fill%3D%22%23f2c230%22/%3E%3Cpath%20d%3D%22M160%2074%20V166%22%20stroke%3D%22%232a2208%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%205%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22120%22%20r%3D%2232%22%20fill%3D%22%23c4542a%22/%3E%3Cpath%20d%3D%22M68%20120%20H132%20M100%2088%20V152%20M78%2097%20Q100%20120%2078%20143%20M122%2097%20Q100%20120%20122%20143%22%20stroke%3D%22%232a2208%22%20stroke-width%3D%223%22%20fill%3D%22none%22/%3E%3Ctext%20x%3D%2295%22%20y%3D%22196%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2215%22%20fill%3D%22%231f6b4a%22%20letter-spacing%3D%222%22%3EBASKETBALL%3C/text%3E%3C/svg%3E",
-   "offers": [
-    {
-     "store": "Vivid Seats",
-     "price": 25.0,
-     "url": "https://www.vividseats.com/la-clippers-tickets--sports-nba-basketball/performer/480",
-     "sm": "resale, upper level often $20 to $40"
-    },
-    {
-     "store": "Clippers (official)",
-     "price": 25.0,
-     "url": "https://www.nba.com/clippers/tickets",
-     "sm": "single-game tickets, price varies by game"
-    }
-   ]
-  },
-  {
-   "id": "avengers",
-   "name": "Avengers: Doomsday Movie Tickets",
-   "detail": "In theaters December 18, 2026.",
-   "note": "Opening weekend would be amazing. Standard or a premium format both work.",
-   "nosave": true,
-   "img": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23eef1ee%22/%3E%3Cpath%20d%3D%22M30%2070%20H210%20V100%20A14%2014%200%200%200%20210%20128%20V170%20H30%20V128%20A14%2014%200%200%200%2030%20100%20Z%22%20fill%3D%22%23f2c230%22/%3E%3Cpath%20d%3D%22M160%2074%20V166%22%20stroke%3D%22%232a2208%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%205%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2296%22%20width%3D%2268%22%20height%3D%2248%22%20rx%3D%224%22%20fill%3D%22%231f6b4a%22/%3E%3Cpath%20d%3D%22M66%2096%20L72%2082%20H140%20L134%2096%20Z%22%20fill%3D%22%232a2208%22/%3E%3Cpath%20d%3D%22M84%2082%20L78%2096%20M104%2082%20L98%2096%20M124%2082%20L118%2096%22%20stroke%3D%22%23f2c230%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M92%20108%20L114%20120%20L92%20132%20Z%22%20fill%3D%22%23f2c230%22/%3E%3Ctext%20x%3D%2295%22%20y%3D%22196%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2215%22%20fill%3D%22%231f6b4a%22%20letter-spacing%3D%222%22%3EMOVIE%3C/text%3E%3C/svg%3E",
-   "offers": [
-    {
-     "store": "Fandango",
-     "price": 20.0,
-     "url": "https://www.fandango.com/avengersdoomsday",
-     "sm": "standard ticket about $15 to $25, premium formats cost more"
-    }
-   ]
-  },
-  {
-   "id": "psn",
-   "name": "PlayStation Store Gift Card",
-   "detail": "Digital code for a US PlayStation account.",
-   "note": "Any amount. Goes toward games and PS Plus.",
-   "nosave": true,
-   "img": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23eef1ee%22/%3E%3Cpath%20d%3D%22M30%2070%20H210%20V100%20A14%2014%200%200%200%20210%20128%20V170%20H30%20V128%20A14%2014%200%200%200%2030%20100%20Z%22%20fill%3D%22%23f2c230%22/%3E%3Cpath%20d%3D%22M160%2074%20V166%22%20stroke%3D%22%232a2208%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%205%22/%3E%3Cpath%20d%3D%22M62%20112%20Q66%2096%2084%2096%20H116%20Q134%2096%20138%20112%20L146%20140%20Q148%20152%20136%20152%20Q128%20152%20122%20140%20H78%20Q72%20152%2064%20152%20Q52%20152%2054%20140%20Z%22%20fill%3D%22%231f6b4a%22/%3E%3Cpath%20d%3D%22M80%20110%20V126%20M72%20118%20H88%22%20stroke%3D%22%23f2c230%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%22114%22%20cy%3D%22112%22%20r%3D%224%22%20fill%3D%22%23f2c230%22/%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%22122%22%20r%3D%224%22%20fill%3D%22%23f2c230%22/%3E%3Ccircle%20cx%3D%22114%22%20cy%3D%22130%22%20r%3D%224%22%20fill%3D%22%23cfe6f5%22/%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22122%22%20r%3D%224%22%20fill%3D%22%23cfe6f5%22/%3E%3Ctext%20x%3D%2295%22%20y%3D%22196%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2215%22%20fill%3D%22%231f6b4a%22%20letter-spacing%3D%222%22%3EGIFT%20CARD%3C/text%3E%3C/svg%3E",
+   "id": "plantpulley",
+   "name": "Lythor Retractable Plant Hook Pulley (4 Pack)",
+   "detail": "Hang plants or bird feeders up high, pull them down to water.",
+   "note": "The 4 pack of plant hooks.",
+   "img": "https://m.media-amazon.com/images/I/61I6fcOV7QL._AC_SL500_.jpg",
    "offers": [
     {
      "store": "Amazon",
-     "price": 10.0,
-     "url": "https://www.amazon.com/s?k=playstation+store+gift+card+digital+code",
-     "sm": "$10, $25, $50, $75 or $100"
-    },
+     "price": 13.98,
+     "url": "https://www.amazon.com/dp/B07PRZLLVZ?th=1&psc=1",
+     "sm": "4 pack"
+    }
+   ]
+  },
+  {
+   "id": "neckpillow",
+   "name": "SheRest Cooling Travel Neck Pillow",
+   "detail": "Memory foam travel pillow with a cooling cover and hard case.",
+   "note": "Black.",
+   "img": "https://m.media-amazon.com/images/I/61Mrk03MJVL._AC_SL500_.jpg",
+   "offers": [
     {
-     "store": "Best Buy",
-     "price": 10.0,
-     "url": "https://www.bestbuy.com/site/searchpage.jsp?st=playstation+store+gift+card",
-     "sm": "digital or physical card"
-    },
-    {
-     "store": "PlayStation Store",
-     "price": 10.0,
-     "url": "https://store.playstation.com/en-us/pages/latest",
-     "sm": "or gift any game directly"
+     "store": "Amazon",
+     "price": 15.19,
+     "url": "https://www.amazon.com/dp/B0H6WXPF7Z?th=1&psc=1",
+     "sm": "black"
     }
    ]
   }
@@ -552,23 +455,24 @@ const tests = {all:()=>true, "25":p=>p<25, "100":p=>p>=25&&p<100, big:p=>p>=100}
 
 function render(){
   grid.innerHTML = "";
-  const sorted = [...items].sort((a,b) => +best(a).price - +best(b).price);
+  const sorted = [...items].sort((a,b) => (!!a.got - !!b.got) || (+best(a).price - +best(b).price));
   let shown = 0, low = Infinity;
   sorted.forEach(it => {
     if (!it.offers || !it.offers.length) return;
     const b = best(it);
     const p = +b.price;
     if (!tests[filter](p)) return;
-    shown++; low = Math.min(low, p);
+    if (!it.got) { shown++; low = Math.min(low, p); }
     const others = it.offers.filter(o => o !== b);
     const nextUp = others.filter(o=>!o.nobest).map(o=>+o.price).filter(x=>x>p).sort((x,y)=>x-y)[0];
     const el = document.createElement("article");
-    el.className = "card" + (it.dream ? " dream" : "");
+    el.className = "card" + (it.dream ? " dream" : "") + (it.got ? " gotit" : "");
     el.innerHTML = `
       <a class="main" href="${esc(b.url)}" target="_blank" rel="noopener">
         <div class="pic${it.cover ? " cover" : ""}"><img loading="lazy" referrerpolicy="no-referrer" alt=""></div>
         <div class="tag">${money(p)}</div>
-        ${nextUp && !it.nosave ? `<div class="save">Save ${money(nextUp - p)}</div>` : ""}
+        ${it.got ? `<div class="gotlabel">${esc(typeof it.got === "string" ? it.got : "Already got it")}</div>` : ""}
+        ${nextUp && !it.nosave && !it.got ? `<div class="save">Save ${money(nextUp - p)}</div>` : ""}
         <div class="body">
           <span class="store">Best: ${esc(b.store)}</span>
           <h2 class="name">${esc(it.name)}</h2>
@@ -678,6 +582,7 @@ function openForm(id){
   document.getElementById("fDetail").value = it.detail || "";
   document.getElementById("fNote").value = it.note || "";
   document.getElementById("fDream").checked = !!it.dream;
+  document.getElementById("fGot").checked = !!it.got;
   offerList.innerHTML = "";
   (it.offers.length ? it.offers : [{}]).forEach(offerRow);
   dlg.showModal();
@@ -700,6 +605,7 @@ document.getElementById("itemForm").addEventListener("submit", e => {
     detail: document.getElementById("fDetail").value.trim(),
     note: document.getElementById("fNote").value.trim(),
     dream: document.getElementById("fDream").checked,
+    got: document.getElementById("fGot").checked ? (prev.got || "Already got it") : false,
     offers};
   if (editingId) items[items.findIndex(i => i.id === editingId)] = it; else items.push(it);
   persist(); render(); dlg.close();
