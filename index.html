@@ -136,7 +136,7 @@ footer{color:var(--muted);font-size:.82rem;display:grid;gap:4px}
   </div>
 
   <div class="editbanner" id="editBanner" hidden="">
-    <b>Editing.</b> Changes save in this browser automatically. To share the updated list, tap <b>Save shareable copy</b> and send that file.
+    <b>Editing.</b> <b>Remove for everyone</b> takes an item off the live site right away (password needed). Adds and edits save in this browser only; tap <b>Save shareable copy</b> to keep them.
     <div class="tools" style="margin-top:8px">
       <button class="btn solid" id="exportBtn">Save shareable copy</button>
       <button class="btn ghost" id="doneBtn">Done editing</button>
@@ -180,10 +180,23 @@ footer{color:var(--muted);font-size:.82rem;display:grid;gap:4px}
   </form>
 </dialog>
 
+<dialog id="pwDlg">
+  <form id="pwForm" method="dialog">
+    <h2>Remove for everyone</h2>
+    <p style="margin:0">This takes <b id="pwItem"></b> off the live wishlist for everyone who opens it.</p>
+    <label>Password <input id="pwInput" type="password" autocomplete="current-password" required></label>
+    <p id="pwErr" style="margin:0;color:var(--danger);font-size:.88rem" hidden></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="pwCancel">Cancel</button>
+      <button type="submit" class="btn warn" id="pwGo">Remove</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="toast" id="toast" role="status" hidden=""><span id="toastMsg">Removed Tractive Cat GPS Tracker.</span><button id="undoBtn" type="button">Undo</button></div>
 
 <script id="seed" type="application/json">{
- "rev": 1796102863751,
+ "rev": 1796767079085,
  "items": [
   {
    "id": "cfatee",
@@ -372,6 +385,37 @@ footer{color:var(--muted);font-size:.82rem;display:grid;gap:4px}
      "sm": "Vivid Colors"
     }
    ]
+  },
+  {
+   "id": "garagemat",
+   "name": "Gorilla Grip Garage Floor Mat",
+   "detail": "Heavy-duty mat for under the car, 72 x 58 inches.",
+   "note": "Hunter Green, 72 x 58 inches.",
+   "img": "https://cdn.shopify.com/s/files/1/2281/9469/files/GG_GarageFloorMat_72x58_HunterGreen_HERO.jpg?v=1788970554&width=600",
+   "offers": [
+    {
+     "store": "Gorilla Grip",
+     "price": 37.99,
+     "url": "https://gorillagrip.com/products/garage-floor-mat?variant=54366733959484",
+     "sm": "Hunter Green, 72 x 58 in"
+    }
+   ]
+  },
+  {
+   "id": "totalwine",
+   "name": "Total Wine Gift Card",
+   "detail": "Total Wine & More gift card, digital or physical.",
+   "note": "Any amount, any design.",
+   "nosave": true,
+   "img": "https://tw-media-production.wgiftcard.com/giftcard/private/288/images/TWM_2024_Gift_Card_Merry_Christmas1_spirits.jpg",
+   "offers": [
+    {
+     "store": "Total Wine",
+     "price": 25.0,
+     "url": "https://totalwine.gift.solutions/design-choice/totalwine",
+     "sm": "pick a design and an amount, e-gift or mailed"
+    }
+   ]
   }
  ]
 }</script>
@@ -384,6 +428,17 @@ let items = load();
 let filter = "all";
 let editingId = null;
 let lastRemoved = null;
+const API = "https://wishlist-api.skaterdav21.workers.dev";
+let removedIds = new Set();
+let lastPurge = null;
+async function loadRemoved(){
+  try{
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 5000);
+    const r = await fetch(API + "/removed", {signal: ctl.signal, cache: "no-store"});
+    clearTimeout(t);
+    if (r.ok) { removedIds = new Set(await r.json()); render(); }
+  }catch(e){}
+}
 
 function load(){
   try{
@@ -421,6 +476,7 @@ function render(){
   let shown = 0, low = Infinity;
   sorted.forEach(it => {
     if (!it.offers || !it.offers.length) return;
+    if (removedIds.has(it.id)) return;
     const b = best(it);
     const p = +b.price;
     if (!tests[filter](p)) return;
@@ -451,7 +507,7 @@ function render(){
       </ul>
       <div class="edit-row">
         <button class="btn ghost" data-act="edit" data-id="${esc(it.id)}">Edit</button>
-        <button class="btn warn" data-act="remove" data-id="${esc(it.id)}">Remove</button>
+        <button class="btn warn" data-act="purge" data-id="${esc(it.id)}">Remove for everyone</button>
       </div>`;
     const img = el.querySelector("img");
     img.alt = it.name;
@@ -471,9 +527,10 @@ grid.addEventListener("click", e => {
   const btn = e.target.closest("button[data-act]"); if (!btn) return;
   const id = btn.dataset.id;
   if (btn.dataset.act === "edit") openForm(id);
+  if (btn.dataset.act === "purge") openPurge(id);
   if (btn.dataset.act === "remove") {
     const idx = items.findIndex(i => i.id === id);
-    lastRemoved = {item: items[idx], idx};
+    lastRemoved = {item: items[idx], idx}; lastPurge = null;
     items.splice(idx, 1); persist(); render();
     toast(`Removed ${lastRemoved.item.name}.`, true);
   }
@@ -487,7 +544,16 @@ function toast(msg, undo){
   t.hidden = false; clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.hidden = true, 6000);
 }
-document.getElementById("undoBtn").onclick = () => {
+document.getElementById("undoBtn").onclick = async () => {
+  if (lastPurge) {
+    const {id, pw} = lastPurge; lastPurge = null;
+    try{
+      const r = await fetch(API + "/restore", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({id, password: pw})});
+      if (r.ok) { removedIds = new Set((await r.json()).removed); render(); toast("Put back on the list.", false); }
+      else toast("Couldn't undo. Try again in a moment.", false);
+    }catch(e){ toast("Couldn't reach the server to undo.", false); }
+    return;
+  }
   if (!lastRemoved) return;
   items.splice(lastRemoved.idx, 0, lastRemoved.item); lastRemoved = null;
   persist(); render(); toast("Item restored.", false);
@@ -595,7 +661,46 @@ document.getElementById("exportBtn").onclick = () => {
   toast("Saved. Send that file to anyone.", false);
 };
 
+/* Remove for everyone (password checked by the Worker) */
+const pwDlg = document.getElementById("pwDlg");
+let purgeId = null;
+function openPurge(id){
+  purgeId = id;
+  const it = items.find(i => i.id === id);
+  document.getElementById("pwItem").textContent = it ? it.name : "this item";
+  document.getElementById("pwInput").value = "";
+  document.getElementById("pwErr").hidden = true;
+  pwDlg.showModal();
+}
+document.getElementById("pwCancel").onclick = () => pwDlg.close();
+document.getElementById("pwForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const pw = document.getElementById("pwInput").value;
+  const err = document.getElementById("pwErr");
+  const go = document.getElementById("pwGo");
+  go.disabled = true; go.textContent = "Removing...";
+  try{
+    const r = await fetch(API + "/remove", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({id: purgeId, password: pw})});
+    const data = await r.json().catch(() => ({}));
+    if (r.ok) {
+      removedIds = new Set(data.removed);
+      const it = items.find(i => i.id === purgeId);
+      lastPurge = {id: purgeId, pw}; lastRemoved = null;
+      pwDlg.close(); render();
+      toast(`Removed ${it ? it.name : "item"} for everyone.`, true);
+    } else {
+      err.textContent = r.status === 401 ? "That password didn't work." : (data.error || "Something went wrong. Try again.");
+      err.hidden = false;
+    }
+  }catch(ex){
+    err.textContent = "Couldn't reach the server. Check your connection and try again.";
+    err.hidden = false;
+  }
+  go.disabled = false; go.textContent = "Remove";
+});
+
 render();
+loadRemoved();
 })();
 </script>
 
