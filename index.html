@@ -196,7 +196,7 @@ footer{color:var(--muted);font-size:.82rem;display:grid;gap:4px}
 <div class="toast" id="toast" role="status" hidden=""><span id="toastMsg">Removed Tractive Cat GPS Tracker.</span><button id="undoBtn" type="button">Undo</button></div>
 
 <script id="seed" type="application/json">{
- "rev": 1796767079085,
+ "rev": 1796767915728,
  "items": [
   {
    "id": "cfatee",
@@ -416,6 +416,38 @@ footer{color:var(--muted);font-size:.82rem;display:grid;gap:4px}
      "sm": "pick a design and an amount, e-gift or mailed"
     }
    ]
+  },
+  {
+   "id": "eveo",
+   "name": "EVEO Glasses Cleaner Spray Kit (2 Pack)",
+   "detail": "Two 2 oz lens cleaner sprays plus microfiber cloths. Streak-free, safe for screens too.",
+   "note": "Black, 2 pack.",
+   "img": "img/eveo-glasses-cleaner.jpg",
+   "nosave": true,
+   "offers": [
+    {
+     "store": "Amazon",
+     "price": null,
+     "url": "https://www.amazon.com/s?k=EVEO+Glasses+Cleaner+Spray+Microfiber+Cleaning+Cloth+2+Pack",
+     "sm": "2 pack, check Amazon for today's price"
+    }
+   ]
+  },
+  {
+   "id": "s25plusglass",
+   "name": "firtstnow Galaxy S25 Plus Screen Protector (3 + 3 Pack)",
+   "detail": "3 tempered glass screen protectors plus 3 camera lens protectors, fingerprint unlock friendly.",
+   "note": "Must be the Galaxy S25 PLUS (6.7 inch) version.",
+   "img": "img/s25plus-screen-protector.jpg",
+   "nosave": true,
+   "offers": [
+    {
+     "store": "Amazon",
+     "price": null,
+     "url": "https://www.amazon.com/s?k=firtstnow+Samsung+Galaxy+S25+Plus+Screen+Protector+3+Pack+Camera+Lens+Protector",
+     "sm": "S25 Plus model, check Amazon for today's price"
+    }
+   ]
   }
  ]
 }</script>
@@ -451,7 +483,7 @@ function persist(){
   try{ localStorage.setItem(KEY, JSON.stringify({rev: seed.rev, items})); }catch(e){}
 }
 
-const money = n => "$" + Number(n).toFixed(2);
+const money = n => (n === null || n === undefined || n === "") ? "See price" : "$" + Number(n).toFixed(2);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const host = u => { try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return ""; } };
 const storeFromUrl = u => {
@@ -480,15 +512,15 @@ function render(){
     const b = best(it);
     const p = +b.price;
     if (!tests[filter](p)) return;
-    if (!it.got) { shown++; low = Math.min(low, p); }
+    if (!it.got) { shown++; if (b.price != null) low = Math.min(low, p); }
     const others = it.offers.filter(o => o !== b);
-    const nextUp = others.filter(o=>!o.nobest).map(o=>+o.price).filter(x=>x>p).sort((x,y)=>x-y)[0];
+    const nextUp = b.price == null ? undefined : others.filter(o=>!o.nobest && o.price != null).map(o=>+o.price).filter(x=>x>p).sort((x,y)=>x-y)[0];
     const el = document.createElement("article");
     el.className = "card" + (it.dream ? " dream" : "") + (it.got ? " gotit" : "");
     el.innerHTML = `
       <a class="main" href="${esc(b.url)}" target="_blank" rel="noopener">
         <div class="pic${it.cover ? " cover" : ""}"><img loading="lazy" referrerpolicy="no-referrer" alt=""></div>
-        <div class="tag">${money(p)}</div>
+        <div class="tag">${money(b.price)}</div>
         ${it.got ? `<div class="gotlabel">${esc(typeof it.got === "string" ? it.got : "Already got it")}</div>` : ""}
         ${nextUp && !it.nosave && !it.got ? `<div class="save">Save ${money(nextUp - p)}</div>` : ""}
         <div class="body">
