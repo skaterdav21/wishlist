@@ -92,13 +92,13 @@ h1 .m{color:#ff7ba6}h1 .d{color:#66bdf0}
 .seg button+button{border-left:2px solid var(--edge)}
 .seg button[aria-pressed=true]{background:var(--cap);color:#14131f}
 .cols{border-bottom:3px solid var(--ink)}
-.grid{grid-template-columns:44px minmax(0,1fr) 44px 44px 44px;gap:5px}
+.grid{grid-template-columns:50px minmax(0,1fr) 44px 44px 44px;gap:5px}
 h2{display:table;font:400 23px/1 var(--pow);letter-spacing:.04em;background:var(--cap);color:#14131f;border:2px solid var(--edge);padding:6px 12px 5px;margin:28px 0 8px;box-shadow:3px 3px 0 var(--edge)}
-.cover{position:relative;display:block;width:44px;height:60px;border:2px solid var(--edge);overflow:hidden;color:var(--a);background:radial-gradient(#0003 24%,transparent 27%) 0 0/6px 6px var(--b)}
+.cover{position:relative;display:block;width:50px;height:74px;border:2px solid var(--edge);overflow:hidden;color:var(--a);background:radial-gradient(#0003 24%,transparent 27%) 0 0/6px 6px var(--b)}
 .cover svg{position:absolute;inset:auto 0 0;width:100%;height:calc(100% - 14px)}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover b{position:absolute;top:0;left:0;background:#fff;color:#14131f;font:700 13px/15px var(--head);padding:0 4px;border:solid #14131f;border-width:0 1.5px 1.5px 0}
-#nextCover .cover{width:78px;height:106px;border-width:3px}
+#nextCover .cover{width:78px;height:116px;border-width:3px}
 #nextCover .cover b{font-size:18px;line-height:20px}
 .tog{border-width:2px}
 li.both .cover{filter:grayscale(1);opacity:.55}
@@ -153,7 +153,7 @@ li.both .cover{filter:grayscale(1);opacity:.55}
   <div class="cols"><div class="grid"><span></span><span id="shown"></span><span style="color:var(--m)">M<br>skip</span><span style="color:var(--d)">D<br>skip</span><span style="color:var(--seen)">Seen</span></div></div>
   <div id="list"></div>
 </main>
-<footer><span id="credit" hidden>Posters and metadata provided by <a href="https://thetvdb.com" style="color:inherit">TheTVDB</a>. </span>Chronological order follows Marvel's official Disney+ timeline. Brand New Day and Doomsday are not on it yet, so they sit at the end for now. Picks save on this device. Use Send picks to copy them to another phone.</footer>
+<footer>Posters load from <a href="https://en.wikipedia.org" style="color:inherit">Wikipedia</a> and <a href="https://www.tvmaze.com" style="color:inherit">TVmaze</a> and belong to Marvel Studios. Chronological order follows Marvel's official Disney+ timeline. Brand New Day and Doomsday are not on it yet, so they sit at the end for now. Picks save on this device. Use Send picks to copy them to another phone.</footer>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 <script>
 // Array order = chronological order. First value is a permanent id: never reuse or renumber
@@ -240,7 +240,7 @@ const T=[
 [78,"Wonder Man","tv","2026-01-27",8],
 [79,"Daredevil: Born Again, season 2","tv","2026-03-24",8],
 [80,"The Punisher: One Last Kill","special","2026-05-12",0],
-[81,"VisionQuest","tv","2026-10-14",8],
+[81,"VisionQuest","tv","2026-10-13",8],
 [82,"Spider-Man: Brand New Day","movie","2026-07-31",145],
 [83,"Avengers: Doomsday","movie","2026-12-18",150]
 ].map(([id,title,kind,date,len],i)=>({id,title,kind,date,len,c:i}));
@@ -254,20 +254,63 @@ realm:["#23508c","#f6a5b5",[8,9,13,49,52,61]],tech:["#a3271f","#ffc65c",[5,6,14,
 clock:["#6b3b10","#8fd3a8",[44,45,69]],multi:["#e0356f","#59d0e0",[46,53,70,71,73]],
 leaf:["#1c6b3c","#cbe86b",[1,19,20,31,57]],moon:["#f4efd0","#39406b",[47,56,63]],
 stage:["#b3203f","#f7b7d0",[59,60,78]],lab:["#2a7a4b","#d8c8ff",[7,23,24,42,65,77]],burst:["#ffd23c","#d8362a",[11,43,76,83]]};
-// Poster URLs come from posters.json, built by the "MCU posters from TheTVDB" action.
-// The raw GitHub copy is read first because it updates without waiting for a Pages build.
-let POSTERS={};
-async function loadPosters(){
-  for(const u of ["https://raw.githubusercontent.com/skaterdav21/wishlist/main/mcu/posters.json","posters.json"])try{
-    const r=await fetch(u);if(!r.ok)continue;
-    const p=await r.json();
-    for(const [k,v] of Object.entries(p))if(/^https:\/\/[\w.-]*thetvdb\.com\/[^"<>\s]+$/.test(v))POSTERS[k]=v;
-    if(Object.keys(POSTERS).length){$("credit").hidden=false;render();return}
-  }catch(e){}
+// Movie and special posters: files on English Wikipedia ("!" = small enough to use unscaled).
+const WIKI={
+2:"3/37/Captain_America_The_First_Avenger_poster.jpg",
+3:"!a/a7/Agent_Carter_%28film%29_poster.jpg",
+4:"!4/4e/Captain_Marvel_%28film%29_poster.jpg",
+5:"0/02/Iron_Man_%282008_film%29_poster.jpg",
+6:"e/ed/Iron_Man_2_poster.jpg",
+7:"f/f0/The_Incredible_Hulk_%28film%29_poster.jpg",
+9:"9/95/Thor_%28film%29_poster.jpg",
+11:"8/8a/The_Avengers_%282012_film%29_poster.jpg",
+12:"9/9e/Item_47_poster.jpg",
+13:"7/7f/Thor_The_Dark_World_poster.jpg",
+14:"1/19/Iron_Man_3_poster.jpg",
+15:"9/95/All_Hail_the_King_poster.jpg",
+16:"9/9e/Captain_America_The_Winter_Soldier_poster.jpg",
+17:"3/33/Guardians_of_the_Galaxy_%28film%29_poster.jpg",
+18:"3/32/Guardians_of_the_Galaxy_Vol._2_poster.jpg",
+23:"f/ff/Avengers_Age_of_Ultron_poster.jpg",
+24:"1/12/Ant-Man_%28film%29_poster.jpg",
+29:"5/53/Captain_America_Civil_War_poster.jpg",
+30:"e/e9/Black_Widow_%282021_film%29_poster.jpg",
+31:"!d/d6/Black_Panther_%28film%29_poster.jpg",
+32:"f/f9/Spider-Man_Homecoming_poster.jpg",
+34:"a/a1/Doctor_Strange_%282016_film%29_poster.jpg",
+39:"!7/7d/Thor_Ragnarok_poster.jpg",
+42:"!2/2c/Ant-Man_and_the_Wasp_poster.jpg",
+43:"!4/4d/Avengers_Infinity_War_poster.jpg",
+44:"!0/0d/Avengers_Endgame_poster.jpg",
+49:"7/74/Shang-Chi_and_the_Legend_of_the_Ten_Rings_poster.jpeg",
+51:"!b/bd/Spider-Man_Far_From_Home_poster.jpg",
+52:"!9/9b/Eternals_%28film%29_poster.jpeg",
+53:"0/00/Spider-Man_No_Way_Home_poster.jpg",
+54:"1/17/Doctor_Strange_in_the_Multiverse_of_Madness_poster.jpg",
+57:"3/3b/Black_Panther_Wakanda_Forever_poster.jpg",
+61:"8/88/Thor_Love_and_Thunder_poster.jpeg",
+63:"0/06/Werewolf_by_Night_%28TV_special%29_poster.jpg",
+64:"e/e3/The_Guardians_of_the_Galaxy_Holiday_Special_poster.jpg",
+65:"3/30/Ant-Man_and_the_Wasp_Quantumania_poster.jpg",
+66:"7/74/Guardians_of_the_Galaxy_Vol._3_poster.jpg",
+68:"!7/7a/The_Marvels_poster.jpg",
+71:"4/4c/Deadpool_%26_Wolverine_poster.jpg",
+75:"a/a4/Captain_America_Brave_New_World_poster.jpg",
+76:"9/90/Thunderbolts%2A_poster.jpg",
+77:"1/13/The_Fantastic_Four_First_Steps_poster.jpg",
+80:"a/a0/The_Punisher_One_Last_Kill_poster.jpg",
+82:"9/9a/Spider-Man_Brand_New_Day_poster.jpg",
+83:"!e/ee/Avengers_Doomsday_poster.jpg"};
+// Show and season posters: image numbers on TVmaze.
+const TVMAZE={1:"580/1451377",19:"416/1041836",20:"472/1182458",21:"24/60850",25:"49/123156",38:"214/536297",22:"48/120767",35:"214/536295",41:"214/536296",26:"159/397945",36:"159/397944",27:"162/407337",37:"166/417191",28:"214/536213",33:"214/536287",40:"214/536288",45:"363/909018",69:"477/1193470",46:"363/909034",70:"487/1217726",73:"543/1358423",47:"586/1466485",48:"394/985739",50:"295/739854",55:"369/922967",56:"396/990441",58:"499/1247624",59:"416/1042189",60:"412/1030958",62:"571/1428207",67:"426/1067116",72:"536/1341492",74:"552/1380878",79:"611/1528800",78:"619/1547685",81:"637/1592620"};
+function poster(id){
+  const w=WIKI[id];
+  if(w)return w[0]==="!"?"https://upload.wikimedia.org/wikipedia/en/"+w.slice(1):`https://thumb.wikimedia.org/wikipedia/en/thumb/${w}/250px-${w.split("/").pop()}`;
+  return TVMAZE[id]?`https://static.tvmaze.com/uploads/images/medium_portrait/${TVMAZE[id]}.jpg`:"";
 }
 function cover(t,n){
   const [k,a]=Object.entries(ART).find(([,v])=>v[2].includes(t.id))||["burst",ART.burst];
-  return `<span class="cover" style="--a:${a[0]};--b:${a[1]}" aria-hidden="true"><svg><use href="#i-${k}"/></svg>${POSTERS[t.id]?`<img src="${POSTERS[t.id]}" alt="" loading="lazy" onerror="this.remove()">`:""}<b>${n}</b></span>`;
+  return `<span class="cover" style="--a:${a[0]};--b:${a[1]}" aria-hidden="true"><svg><use href="#i-${k}"/></svg>${poster(t.id)?`<img src="${poster(t.id)}" alt="" loading="lazy" onerror="this.remove()">`:""}<b>${n}</b></span>`;
 }
 const WORDS=["KAPOW!","WHAM!","BOOM!","ZAP!","KRAKOOM!","THWACK!"];let wi=0;
 function pow(){
@@ -359,5 +402,5 @@ $("import").onclick=e=>{const v=e.target.dataset.imp;if(!v||!incoming)return;
   if(v==="all")for(const k of "mdw")S[k]=incoming[k];else if(v!=="no")S[v]=incoming[v];
   incoming=null;$("import").hidden=true;history.replaceState(null,"",location.pathname);save();render();if(v!=="no")toast("Picks loaded")};
 addEventListener("hashchange",checkLink);
-load();render();checkLink();loadPosters();
+load();render();checkLink();
 </script></body></html>
