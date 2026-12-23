@@ -7,17 +7,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23c22a5f'/%3E%3Crect x='16' width='16' height='32' fill='%230a68a0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{
-  --bg:#e9edf2;--card:#fff;--ink:#161b26;--muted:#566074;--line:#cbd3de;
+  --bg:#dcebfa;--dot:#b4d2ee;--card:#fff;--ink:#14131f;--muted:#4c5570;--line:#a9bdd3;--edge:#14131f;--cap:#ffd23c;--sky1:#ffb02e;--sky2:#ffe27a;--town:#d9622b;
   --m:#c22a5f;--d:#0a68a0;--seen:#2a7a4b;--on:#fff;color-scheme:light;
   --head:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
-  --body:Barlow,system-ui,sans-serif;
+  --body:Barlow,system-ui,sans-serif;--pow:Bangers,Impact,"Arial Narrow",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#12161f;--card:#1b212d;--ink:#eaeef5;--muted:#9da8bb;--line:#313a4a;
-  --m:#ff7ba6;--d:#66bdf0;--seen:#6fd095;--on:#12161f;color-scheme:dark}}
+  --bg:#15162b;--dot:#23264a;--card:#20223f;--ink:#f1f2fb;--muted:#a9aeca;--line:#3f4470;--edge:#05050d;--cap:#ffd23c;--sky1:#2b2470;--sky2:#6a3fa0;--town:#15123a;
+  --m:#ff7ba6;--d:#66bdf0;--seen:#6fd095;--on:#15162b;color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--body)}
@@ -73,9 +73,85 @@ li.seen .t{color:var(--muted)}
 footer{max-width:760px;margin:0 auto;padding:26px 16px 90px;color:var(--muted);font-size:14px}
 #toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;min-height:52px;width:max-content;max-width:calc(100vw - 32px);z-index:5}
 #toast button{border:0;background:none;font-weight:600;text-decoration:underline;min-height:44px;padding:0 10px}
+
+/* Comic skin */
+body{background:radial-gradient(var(--dot) 22%,transparent 24%) 0 0/12px 12px var(--bg)}
+main{background:var(--bg)}
+.hero{position:relative;border:3px solid var(--edge);border-radius:4px;overflow:hidden;box-shadow:5px 5px 0 var(--edge);margin-bottom:20px;background:var(--sky1)}
+.hero svg{display:block;width:100%;height:auto}
+h1{position:absolute;left:0;right:0;top:12px;margin:0;text-align:center;font:400 clamp(34px,10.5vw,62px)/.95 var(--pow);letter-spacing:.03em;color:#fff;-webkit-text-stroke:7px #14131f;paint-order:stroke fill;pointer-events:none}
+h1 .m{color:#ff7ba6}h1 .d{color:#66bdf0}
+.next,.import{border:3px solid var(--edge);border-radius:4px;box-shadow:5px 5px 0 var(--edge);margin-bottom:20px}
+.next{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 14px;position:relative}
+.next .bar{grid-column:1/-1;height:10px;border:2px solid var(--edge);border-radius:0}
+.next small#nextLabel{display:inline-block;background:var(--cap);color:#14131f;font-weight:600;border:2px solid var(--edge);padding:1px 9px;margin:0 0 6px}
+.next strong{font:400 28px/1.02 var(--pow);letter-spacing:.03em}
+#share{white-space:nowrap;flex:none}
+.btn,.seg{border:2px solid var(--edge);border-radius:4px}
+.btn.main{border-color:var(--edge)}
+.seg button+button{border-left:2px solid var(--edge)}
+.seg button[aria-pressed=true]{background:var(--cap);color:#14131f}
+.cols{border-bottom:3px solid var(--ink)}
+.grid{grid-template-columns:44px minmax(0,1fr) 44px 44px 44px;gap:5px}
+h2{display:table;font:400 23px/1 var(--pow);letter-spacing:.04em;background:var(--cap);color:#14131f;border:2px solid var(--edge);padding:6px 12px 5px;margin:28px 0 8px;box-shadow:3px 3px 0 var(--edge)}
+.cover{position:relative;display:block;width:44px;height:60px;border:2px solid var(--edge);overflow:hidden;color:var(--a);background:radial-gradient(#0003 24%,transparent 27%) 0 0/6px 6px var(--b)}
+.cover svg{position:absolute;inset:auto 0 0;width:100%;height:calc(100% - 14px)}
+.cover b{position:absolute;top:0;left:0;background:#fff;color:#14131f;font:700 13px/15px var(--head);padding:0 4px;border:solid #14131f;border-width:0 1.5px 1.5px 0}
+#nextCover .cover{width:78px;height:106px;border-width:3px}
+#nextCover .cover b{font-size:18px;line-height:20px}
+.tog{border-width:2px}
+li.both .cover{filter:grayscale(1);opacity:.55}
+#toast{border:3px solid var(--edge);border-radius:4px}
+.pow{position:fixed;left:50%;top:42%;width:min(74vw,330px);transform:translate(-50%,-50%);z-index:6;pointer-events:none;animation:pow .95s cubic-bezier(.2,1.5,.4,1) both}
+.pow text{font:400 50px var(--pow);letter-spacing:.04em;fill:#fff;stroke:#14131f;stroke-width:8px;paint-order:stroke;text-anchor:middle}
+@keyframes pow{0%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}30%,75%{transform:translate(-50%,-50%) rotate(-6deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1.06) rotate(-6deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pow{display:none}}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-city" viewBox="0 0 40 44"><g fill="currentColor"><path d="M0 44V22h7v-8h9v14h4V6h9v12h4v-6h7v32z"/></g></symbol><symbol id="i-space" viewBox="0 0 40 44"><g fill="currentColor"><circle cx="20" cy="22" r="11"/><path d="M2 30C10 36 34 24 38 13" fill="none" stroke="#fff" stroke-width="3"/><path d="M6 6h3v3H6zM32 34h3v3h-3zM30 3h2v2h-2z" fill="#fff"/></g></symbol><symbol id="i-magic" viewBox="0 0 40 44"><g fill="currentColor"><path d="M20 4l4 13 13 4-13 4-4 15-4-15-13-4 13-4z"/><path d="M33 4l1 4 4 1-4 1-1 4-1-4-4-1 4-1zM7 32l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#fff"/></g></symbol><symbol id="i-spy" viewBox="0 0 40 44"><g fill="currentColor"><path d="M0 44L16 0h8l16 44z" opacity=".55"/><circle cx="20" cy="17" r="6"/><path d="M8 44c0-14 4-20 12-20s12 6 12 20zM10 14h20l-4-3-2-7h-8l-2 7z"/></g></symbol><symbol id="i-war" viewBox="0 0 40 44"><g fill="currentColor"><path d="M3 16h34v4H3zM6 26h28v4H6zM17 8h6l1 28h-8zM12 36h16v3H12z"/><path d="M9 20h2v6H9zM29 20h2v6h-2z" fill="#fff"/></g></symbol><symbol id="i-realm" viewBox="0 0 40 44"><g fill="currentColor"><path d="M0 44l13-26 8 13 7-18 12 31z"/><path d="M13 18l4 7-4 3-4-2zM28 13l4 10-4 3-4-3z" fill="#fff"/><circle cx="8" cy="8" r="4" fill="#fff"/></g></symbol><symbol id="i-tech" viewBox="0 0 40 44"><g fill="currentColor"><path d="M17 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v5l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-5l5-1 2-4-3-4 4-4 4 3 4-2z"/><circle cx="20" cy="23" r="6" fill="#fff"/></g></symbol><symbol id="i-clock" viewBox="0 0 40 44"><g fill="currentColor"><path d="M8 4h24v5c0 8-8 10-8 13s8 6 8 13v5H8v-5c0-7 8-10 8-13S8 17 8 9z"/><path d="M13 9h14c0 5-7 7-7 11 0-4-7-6-7-11zM12 37c2-5 8-4 8-9 0 5 6 4 8 9z" fill="#fff"/></g></symbol><symbol id="i-multi" viewBox="0 0 40 44"><g fill="currentColor"><circle cx="14" cy="17" r="11" opacity=".75"/><circle cx="26" cy="17" r="11" opacity=".75"/><circle cx="20" cy="28" r="11" opacity=".75"/></g></symbol><symbol id="i-leaf" viewBox="0 0 40 44"><g fill="currentColor"><path d="M20 44C18 30 6 30 4 12c14 0 18 8 17 18C22 18 26 8 37 4c2 16-8 22-15 26z"/></g></symbol><symbol id="i-moon" viewBox="0 0 40 44"><g fill="currentColor"><path d="M26 4a17 17 0 1 0 10 26A15 15 0 0 1 26 4z"/><path d="M4 34c4-5 9-2 10 0 4-4 9-1 9 3H2z" fill="#fff"/></g></symbol><symbol id="i-stage" viewBox="0 0 40 44"><g fill="currentColor"><path d="M0 0h40v8c-6 4-9 0-13 3s-10 0-14 0-8 1-13-3z"/><path d="M12 44L18 12h4l6 32z" fill="#fff" opacity=".6"/><path d="M4 38h32v6H4z"/></g></symbol><symbol id="i-lab" viewBox="0 0 40 44"><g fill="currentColor"><path d="M15 4h10v3h-2v11l12 20c1 3 0 5-3 5H8c-3 0-4-2-3-5l12-20V7h-2z"/><circle cx="17" cy="33" r="3" fill="#fff"/><circle cx="24" cy="28" r="2" fill="#fff"/></g></symbol><symbol id="i-burst" viewBox="0 0 40 44"><g fill="currentColor"><path d="M20 2l4 10 9-6-3 11 10 2-8 7 6 9-11-1-1 10-6-8-7 8-1-10-11 1 6-9-7-7 10-2-3-11 9 6z"/><circle cx="20" cy="22" r="6" fill="#fff"/></g></symbol></svg>
 <header>
-  <h1><span class="m">M</span> + <span class="d">D</span> Marvel Watchlist</h1>
+  <div class="hero">
+<svg viewBox="0 -62 360 276" role="img" aria-label="Two original comic heroes, M in pink and D in blue, standing back to back above a city">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+<pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.7" fill="#fff" opacity=".28"/></pattern>
+</defs>
+<rect y="-62" width="360" height="276" fill="url(#sky)"/>
+<g fill="#fff" opacity=".2"><path d="M180 150L580 150L566 254z"/><path d="M180 150L526 350L463 433z"/><path d="M180 150L380 496L284 536z"/><path d="M180 150L180 550L76 536z"/><path d="M180 150L-20 496L-103 433z"/><path d="M180 150L-166 350L-206 254z"/><path d="M180 150L-220 150L-206 46z"/><path d="M180 150L-166 -50L-103 -133z"/><path d="M180 150L-20 -196L76 -236z"/><path d="M180 150L180 -250L284 -236z"/><path d="M180 150L380 -196L463 -133z"/><path d="M180 150L526 -50L566 46z"/></g>
+<rect y="-62" width="360" height="276" fill="url(#ht)"/>
+<path fill="var(--town)" d="M0 214v-52h22v-16h26v28h18v-40h12v-9h5v9h13v52h24v-26h30v18h40v-34h28v22h22v-42h28v30h18v-20h30v26h24v-14h20v68z"/>
+<g fill="#ffd23c" opacity=".75"><path d="M28 156h5v6h-5zM38 168h5v6h-5zM72 146h5v6h-5zM84 158h5v6h-5zM246 150h5v6h-5zM258 162h5v6h-5zM298 158h5v6h-5zM310 172h5v6h-5z"/></g>
+<g stroke="#14131f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<!-- M: flowing ribbon scarf, big curls, star-free diamond chest -->
+<g>
+<path fill="#ffd23c" d="M134 138c-30-8-44 8-74-4 8 14 20 18 30 18-10 4-18 4-28 0 16 22 48 16 70 2z"/>
+<path fill="#5b2a1c" d="M118 104c-10-22 6-42 28-42s36 18 30 40c8 12 0 26-12 26h-34c-14 0-20-14-12-24z"/>
+<path fill="#d92e69" d="M104 214c0-40 10-66 42-66s42 26 42 66z"/>
+<path fill="#8e1747" d="M104 214c0-22 3-38 10-50l12 50zM188 214c0-22-3-38-10-50l-12 50z"/>
+<path fill="#f0b48c" d="M137 128h18v18c-4 7-14 7-18 0z"/>
+<path fill="#f0b48c" d="M124 98c0-16 10-22 22-22s22 6 22 22c0 20-10 36-22 36s-22-16-22-36z"/>
+<path fill="#5b2a1c" d="M122 100c0-20 12-28 26-28 12 0 22 8 22 26-10-2-18-8-22-16-4 10-14 16-26 18z"/>
+<path fill="#d92e69" d="M124 101c8-3 16-2 22 2 6-4 14-5 22-2-1 11-8 15-15 13-3-1-5-3-7-5-2 2-4 4-7 5-7 2-14-2-15-13z"/>
+<path fill="#fff" stroke-width="2" d="M131 106l10 2-4 3zM161 106l-10 2 4 3z"/>
+<path fill="none" d="M139 123c5 4 10 3 15-1"/>
+<path fill="#ffd23c" d="M126 144c12 8 28 8 40 0l4 9c-14 10-34 10-48 0z"/>
+<path fill="#ffd23c" d="M146 164l18 19-18 19-18-19z"/>
+<path fill="none" stroke-width="4" d="M138 191v-15l8 9 8-9v15"/>
+</g>
+<!-- D: goggles pushed on, quiff, high collar jacket -->
+<g>
+<path fill="#0f5f97" d="M168 214c0-44 12-70 48-70s48 26 48 70z"/>
+<path fill="#0a3c63" d="M168 214c0-24 4-42 12-54l13 54zM264 214c0-24-4-42-12-54l-13 54z"/>
+<path fill="#e9a87c" d="M206 124h20v20c-4 7-16 7-20 0z"/>
+<path fill="#e9a87c" d="M191 90c0-16 11-24 25-24s25 8 25 24c0 22-10 42-25 42s-25-20-25-42z"/>
+<path fill="#2b1a14" d="M188 92c-4-22 6-34 18-34 4-8 26-12 38 0-4 0-4 3-3 5 6 6 5 18 3 29-4-8-6-12-8-16-14 4-30 2-40-2-4 4-6 10-8 18z"/>
+<path fill="#ffd23c" d="M188 90h56v14h-6c-2 7-18 7-20-1h-4c-2 8-18 8-20 1h-6z"/>
+<path fill="#bdf1ff" stroke-width="2" d="M196 93h15v7c-3 5-12 5-15 0zM221 93h15v7c-3 5-12 5-15 0z"/>
+<path fill="none" d="M208 119c5 4 12 3 17-2"/>
+<path fill="#66bdf0" d="M192 132l24 20 24-20 6 20-30 20-30-20z"/>
+<circle cx="216" cy="190" r="16" fill="#ffd23c"/>
+<path fill="none" stroke-width="4" d="M211 181v18h4c10 0 10-18 0-18z"/>
+</g></g></svg>
+<h1><span class="m">M</span> + <span class="d">D</span><br>Marvel Watchlist</h1></div>
   <section class="import" id="import" hidden>
     <p>This link has saved picks in it. Which ones do you want on this device?</p>
     <div>
@@ -86,9 +162,9 @@ footer{max-width:760px;margin:0 auto;padding:26px 16px 90px;color:var(--muted);f
     </div>
   </section>
   <section class="next" aria-live="polite">
-    <small id="nextLabel">Up next together</small>
+    <div id="nextCover"></div><div><small id="nextLabel">Up next together</small>
     <strong id="nextTitle"></strong>
-    <div class="row"><button class="btn main" id="nextSeen">Mark watched</button><small id="count"></small></div>
+    <div class="row"><button class="btn main" id="nextSeen">Mark watched</button><small id="count"></small></div></div>
     <div class="bar"><i id="bar"></i></div>
   </section>
   <div class="seg" id="order" role="group" aria-label="Order">
@@ -106,7 +182,7 @@ footer{max-width:760px;margin:0 auto;padding:26px 16px 90px;color:var(--muted);f
   <div class="cols"><div class="grid"><span></span><span id="shown"></span><span style="color:var(--m)">M<br>skip</span><span style="color:var(--d)">D<br>skip</span><span style="color:var(--seen)">Seen</span></div></div>
   <div id="list"></div>
 </main>
-<footer>Chronological order follows Marvel's official Disney+ timeline. Brand New Day and Doomsday are not on it yet, so they sit at the end for now. Picks save on this device. Use Send picks to copy them to another phone.</footer>
+<footer>All artwork here is original fan art, not official Marvel art. Chronological order follows Marvel's official Disney+ timeline. Brand New Day and Doomsday are not on it yet, so they sit at the end for now. Picks save on this device. Use Send picks to copy them to another phone.</footer>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 <script>
 // Array order = chronological order. First value is a permanent id: never reuse or renumber
@@ -198,6 +274,26 @@ const T=[
 [83,"Avengers: Doomsday","movie","2026-12-18",150]
 ].map(([id,title,kind,date,len],i)=>({id,title,kind,date,len,c:i}));
 
+// Cover art: generic scenery motif, [picture color, background], then the title ids using it.
+const ART={
+city:["#1d2a5c","#ff9d5c",[21,22,25,26,27,28,32,33,35,36,37,38,40,41,51,55,58,74,79,80,82]],
+space:["#ffcf4a","#3a2a86",[4,17,18,39,64,66,68]],magic:["#ffd23c","#8a2f8f",[34,48,54,72]],
+spy:["#17202e","#7fb6c9",[3,10,12,16,29,30,50,67,75]],war:["#5a3a1e","#f0c56a",[2]],
+realm:["#23508c","#f6a5b5",[8,9,13,49,52,61]],tech:["#a3271f","#ffc65c",[5,6,14,15,62,81]],
+clock:["#6b3b10","#8fd3a8",[44,45,69]],multi:["#e0356f","#59d0e0",[46,53,70,71,73]],
+leaf:["#1c6b3c","#cbe86b",[1,19,20,31,57]],moon:["#f4efd0","#39406b",[47,56,63]],
+stage:["#b3203f","#f7b7d0",[59,60,78]],lab:["#2a7a4b","#d8c8ff",[7,23,24,42,65,77]],burst:["#ffd23c","#d8362a",[11,43,76,83]]};
+function cover(t,n){
+  const [k,a]=Object.entries(ART).find(([,v])=>v[2].includes(t.id))||["burst",ART.burst];
+  return `<span class="cover" style="--a:${a[0]};--b:${a[1]}" aria-hidden="true"><svg><use href="#i-${k}"/></svg><b>${n}</b></span>`;
+}
+const WORDS=["KAPOW!","WHAM!","BOOM!","ZAP!","KRAKOOM!","THWACK!"];let wi=0;
+function pow(){
+  document.querySelector(".pow")?.remove();
+  const pts=[...Array(28)].map((_,i)=>{const q=i*Math.PI/14,z=i%2?.7:1;return (150+145*z*Math.cos(q)).toFixed()+","+(100+95*z*Math.sin(q)).toFixed()}).join(" ");
+  document.body.insertAdjacentHTML("beforeend",`<svg class="pow" viewBox="0 0 300 200" aria-hidden="true"><polygon points="${pts}" fill="#ffd23c" stroke="#14131f" stroke-width="6" stroke-linejoin="round"/><text x="150" y="118">${WORDS[wi++%WORDS.length]}</text></svg>`);
+  const el=document.body.lastElementChild;el.onanimationend=()=>el.remove();
+}
 const ERAS=[[0,"Before Iron Man"],[4,"Iron Man to The Avengers"],[11,"After New York"],[22,"Ultron to the Snap"],[44,"After Endgame"],[70,"Deadpool & Wolverine onward"]];
 const PHASES=[["2000-01-01","Phase 1 years"],["2012-05-05","Phase 2 years"],["2016-05-06","Phase 3 years"],["2021-01-01","Phase 4 years"],["2023-02-17","Phase 5 years"],["2025-07-25","Phase 6 years"]];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -237,8 +333,8 @@ function render(){
     n++;const name=group(t);
     if(name!==g){g=name;const h=document.createElement("h2");h.textContent=name;ol=document.createElement("ol");list.append(h,ol)}
     const li=document.createElement("li");li.className="grid";li.dataset.row=t.id;
-    li.innerHTML='<span class="n"></span><div><div class="t"></div><div class="meta"></div><div class="state"></div></div>';
-    li.querySelector(".n").textContent=i+1;li.querySelector(".t").textContent=t.title;li.querySelector(".meta").textContent=meta(t);
+    li.innerHTML=cover(t,i+1)+'<div><div class="t"></div><div class="meta"></div><div class="state"></div></div>';
+    li.querySelector(".t").textContent=t.title;li.querySelector(".meta").textContent=meta(t);
     li.append(tog("m",t,"M skips","M"),tog("d",t,"D skips","D"),tog("w",t,"Watched","\u2713"));
     paint(li,t);ol.append(li);
   });
@@ -252,7 +348,7 @@ function top_(){
   const pool=sorted().filter(isType);
   const nx=pool.find(t=>!S.w.has(t.id)&&!S.m.has(t.id)&&!S.d.has(t.id));
   nextId=nx?nx.id:null;$("nextTitle").textContent=nx?nx.title:"You two are all caught up";
-  $("nextSeen").hidden=!nx;
+  $("nextSeen").hidden=!nx;$("nextCover").innerHTML=nx?cover(nx,sorted().indexOf(nx)+1):"";
   const plan=pool.filter(t=>S.w.has(t.id)||!(S.m.has(t.id)&&S.d.has(t.id))),seen=plan.filter(t=>S.w.has(t.id)).length;
   $("count").textContent=`${seen} of ${plan.length} watched`;
   $("bar").style.width=(plan.length?100*seen/plan.length:0)+"%";
@@ -260,7 +356,7 @@ function top_(){
 let undo=null,timer;
 function toast(msg,fn){const el=$("toast");el.firstElementChild.textContent=msg;undo=fn;el.lastElementChild.hidden=!fn;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,5000)}
 function flip(k,id){
-  S[k].has(id)?S[k].delete(id):S[k].add(id);save();
+  S[k].has(id)?S[k].delete(id):S[k].add(id);save();if(k==="w"&&S.w.has(id))pow();
   const t=T.find(t=>t.id===id),li=document.querySelector(`[data-row="${id}"]`);
   if(S.hide&&(!li||isDone(t))){render();if(isDone(t))toast(t.title+" hidden",()=>flip(k,id))}
   else{if(li)paint(li,t);top_()}
