@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>M + D Marvel Watchlist</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23c22a5f'/%3E%3Crect x='16' width='16' height='32' fill='%230a68a0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#e9edf2;--card:#fff;--ink:#161b26;--muted:#566074;--line:#cbd3de;
+  --m:#c22a5f;--d:#0a68a0;--seen:#2a7a4b;--on:#fff;color-scheme:light;
+  --head:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:Barlow,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12161f;--card:#1b212d;--ink:#eaeef5;--muted:#9da8bb;--line:#313a4a;
+  --m:#ff7ba6;--d:#66bdf0;--seen:#6fd095;--on:#12161f;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--body)}
+main,header{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:max(22px,env(safe-area-inset-top))}
+h1{font:700 38px/1 var(--head);margin:0 0 14px}
+h1 .m{color:var(--m)}h1 .d{color:var(--d)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--d);outline-offset:2px}
+
+.next{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.next small{color:var(--muted);font-size:14px}
+.next strong{display:block;font:700 26px/1.1 var(--head);margin:2px 0 10px}
+.next .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--seen);width:0}
+
+.btn{min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.main{background:var(--seen);border-color:var(--seen);color:var(--on)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-bottom:10px}
+.seg button{flex:1;min-height:44px;border:0;background:none;font-weight:600;padding:0 6px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.tools label{display:flex;gap:9px;align-items:center;min-height:44px;font-weight:500;cursor:pointer}
+.tools input{width:20px;height:20px;accent-color:var(--seen);margin:0}
+.import{background:var(--card);border:2px solid var(--d);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.import p{margin:0 0 10px}
+.import div{display:flex;gap:8px;flex-wrap:wrap}
+
+.cols{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--ink);padding:8px 0}
+.grid{display:grid;grid-template-columns:32px minmax(0,1fr) 44px 44px 44px;gap:6px;align-items:center}
+.cols .grid{font-size:13px;font-weight:600;text-align:center;line-height:1.15}
+.cols .grid span:nth-child(2){text-align:left;color:var(--muted);font-weight:500}
+h2{font:700 21px/1.1 var(--head);margin:26px 0 6px}
+h2 span{font:500 14px var(--body);color:var(--muted);margin-left:6px}
+ol{list-style:none;margin:0;padding:0}
+li.grid{border-bottom:1px solid var(--line);padding:9px 0;min-height:64px}
+.n{color:var(--muted);font:600 17px var(--head);font-variant-numeric:tabular-nums}
+.t{font:600 20px/1.12 var(--head);overflow-wrap:anywhere}
+.meta{font-size:14px;color:var(--muted)}
+.state{font-size:14px;font-weight:600}
+.state.m{color:var(--m)}.state.d{color:var(--d)}
+.tog{width:44px;height:44px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);font:700 19px var(--head);padding:0}
+.tog.m{color:var(--m)}.tog.d{color:var(--d)}.tog.w{color:var(--muted);border-radius:50%}
+.tog[aria-pressed=true]{color:var(--on)}
+.tog.m[aria-pressed=true]{background:var(--m);border-color:var(--m);text-decoration:line-through 2.5px}
+.tog.d[aria-pressed=true]{background:var(--d);border-color:var(--d);text-decoration:line-through 2.5px}
+.tog.w[aria-pressed=true]{background:var(--seen);border-color:var(--seen)}
+li.both .t{text-decoration:line-through;color:var(--muted)}
+li.seen .t{color:var(--muted)}
+.empty{padding:40px 0;color:var(--muted)}
+footer{max-width:760px;margin:0 auto;padding:26px 16px 90px;color:var(--muted);font-size:14px}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;min-height:52px;width:max-content;max-width:calc(100vw - 32px);z-index:5}
+#toast button{border:0;background:none;font-weight:600;text-decoration:underline;min-height:44px;padding:0 10px}
+</style></head><body>
+<header>
+  <h1><span class="m">M</span> + <span class="d">D</span> Marvel Watchlist</h1>
+  <section class="import" id="import" hidden>
+    <p>This link has saved picks in it. Which ones do you want on this device?</p>
+    <div>
+      <button class="btn" data-imp="m">M's skips</button>
+      <button class="btn" data-imp="d">D's skips</button>
+      <button class="btn" data-imp="all">Everything</button>
+      <button class="btn" data-imp="no">Ignore</button>
+    </div>
+  </section>
+  <section class="next" aria-live="polite">
+    <small id="nextLabel">Up next together</small>
+    <strong id="nextTitle"></strong>
+    <div class="row"><button class="btn main" id="nextSeen">Mark watched</button><small id="count"></small></div>
+    <div class="bar"><i id="bar"></i></div>
+  </section>
+  <div class="seg" id="order" role="group" aria-label="Order">
+    <button data-v="chrono">Chronological</button><button data-v="release">Release date</button>
+  </div>
+  <div class="seg" id="type" role="group" aria-label="Show">
+    <button data-v="all">All</button><button data-v="movie">Movies</button><button data-v="tv">TV + shorts</button>
+  </div>
+  <div class="tools">
+    <label><input type="checkbox" id="hide">Hide skipped and watched</label>
+    <button class="btn" id="share">Send picks</button>
+  </div>
+</header>
+<main>
+  <div class="cols"><div class="grid"><span></span><span id="shown"></span><span style="color:var(--m)">M<br>skip</span><span style="color:var(--d)">D<br>skip</span><span style="color:var(--seen)">Seen</span></div></div>
+  <div id="list"></div>
+</main>
+<footer>Chronological order follows Marvel's official Disney+ timeline. Brand New Day and Doomsday are not on it yet, so they sit at the end for now. Picks save on this device. Use Send picks to copy them to another phone.</footer>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script>
+// Array order = chronological order. First value is a permanent id: never reuse or renumber
+// (saved picks and shared links depend on it). New titles take the next free number.
+// [id, title, kind, US release date, movie minutes or episode count]
+const T=[
+[1,"Eyes of Wakanda","tv","2025-08-01",4],
+[2,"Captain America: The First Avenger","movie","2011-07-22",124],
+[3,"Agent Carter","short","2013-09-03",0],
+[4,"Captain Marvel","movie","2019-03-08",124],
+[5,"Iron Man","movie","2008-05-02",126],
+[6,"Iron Man 2","movie","2010-05-07",124],
+[7,"The Incredible Hulk","movie","2008-06-13",112],
+[8,"A Funny Thing Happened on the Way to Thor's Hammer","short","2011-10-25",0],
+[9,"Thor","movie","2011-05-06",115],
+[10,"The Consultant","short","2011-09-13",0],
+[11,"The Avengers","movie","2012-05-04",143],
+[12,"Item 47","short","2012-09-25",0],
+[13,"Thor: The Dark World","movie","2013-11-08",112],
+[14,"Iron Man 3","movie","2013-05-03",130],
+[15,"All Hail the King","short","2014-02-04",0],
+[16,"Captain America: The Winter Soldier","movie","2014-04-04",136],
+[17,"Guardians of the Galaxy","movie","2014-08-01",121],
+[18,"Guardians of the Galaxy Vol. 2","movie","2017-05-05",136],
+[19,"I Am Groot, season 1","tv","2022-08-10",5],
+[20,"I Am Groot, season 2","tv","2023-09-06",5],
+[21,"Daredevil, season 1","tv","2015-04-10",13],
+[22,"Jessica Jones, season 1","tv","2015-11-20",13],
+[23,"Avengers: Age of Ultron","movie","2015-05-01",141],
+[24,"Ant-Man","movie","2015-07-17",117],
+[25,"Daredevil, season 2","tv","2016-03-18",13],
+[26,"Luke Cage, season 1","tv","2016-09-30",13],
+[27,"Iron Fist, season 1","tv","2017-03-17",13],
+[28,"The Defenders","tv","2017-08-18",8],
+[29,"Captain America: Civil War","movie","2016-05-06",147],
+[30,"Black Widow","movie","2021-07-09",134],
+[31,"Black Panther","movie","2018-02-16",134],
+[32,"Spider-Man: Homecoming","movie","2017-07-07",133],
+[33,"The Punisher, season 1","tv","2017-11-17",13],
+[34,"Doctor Strange","movie","2016-11-04",115],
+[35,"Jessica Jones, season 2","tv","2018-03-08",13],
+[36,"Luke Cage, season 2","tv","2018-06-22",13],
+[37,"Iron Fist, season 2","tv","2018-09-07",10],
+[38,"Daredevil, season 3","tv","2018-10-19",13],
+[39,"Thor: Ragnarok","movie","2017-11-03",130],
+[40,"The Punisher, season 2","tv","2019-01-18",13],
+[41,"Jessica Jones, season 3","tv","2019-06-14",13],
+[42,"Ant-Man and the Wasp","movie","2018-07-06",118],
+[43,"Avengers: Infinity War","movie","2018-04-27",149],
+[44,"Avengers: Endgame","movie","2019-04-26",181],
+[45,"Loki, season 1","tv","2021-06-09",6],
+[46,"What If...?, season 1","tv","2021-08-11",9],
+[47,"Marvel Zombies","tv","2025-09-24",4],
+[48,"WandaVision","tv","2021-01-15",9],
+[49,"Shang-Chi and the Legend of the Ten Rings","movie","2021-09-03",132],
+[50,"The Falcon and the Winter Soldier","tv","2021-03-19",6],
+[51,"Spider-Man: Far From Home","movie","2019-07-02",129],
+[52,"Eternals","movie","2021-11-05",156],
+[53,"Spider-Man: No Way Home","movie","2021-12-17",148],
+[54,"Doctor Strange in the Multiverse of Madness","movie","2022-05-06",126],
+[55,"Hawkeye","tv","2021-11-24",6],
+[56,"Moon Knight","tv","2022-03-30",6],
+[57,"Black Panther: Wakanda Forever","movie","2022-11-11",161],
+[58,"Echo","tv","2024-01-09",5],
+[59,"She-Hulk: Attorney at Law","tv","2022-08-18",9],
+[60,"Ms. Marvel","tv","2022-06-08",6],
+[61,"Thor: Love and Thunder","movie","2022-07-08",119],
+[62,"Ironheart","tv","2025-06-24",6],
+[63,"Werewolf by Night","special","2022-10-07",0],
+[64,"The Guardians of the Galaxy Holiday Special","special","2022-11-25",0],
+[65,"Ant-Man and the Wasp: Quantumania","movie","2023-02-17",124],
+[66,"Guardians of the Galaxy Vol. 3","movie","2023-05-05",150],
+[67,"Secret Invasion","tv","2023-06-21",6],
+[68,"The Marvels","movie","2023-11-10",105],
+[69,"Loki, season 2","tv","2023-10-05",6],
+[70,"What If...?, season 2","tv","2023-12-22",9],
+[71,"Deadpool & Wolverine","movie","2024-07-26",128],
+[72,"Agatha All Along","tv","2024-09-18",9],
+[73,"What If...?, season 3","tv","2024-12-22",8],
+[74,"Daredevil: Born Again, season 1","tv","2025-03-04",9],
+[75,"Captain America: Brave New World","movie","2025-02-14",118],
+[76,"Thunderbolts*","movie","2025-05-02",127],
+[77,"The Fantastic Four: First Steps","movie","2025-07-25",115],
+[78,"Wonder Man","tv","2026-01-27",8],
+[79,"Daredevil: Born Again, season 2","tv","2026-03-24",8],
+[80,"The Punisher: One Last Kill","special","2026-05-12",0],
+[81,"VisionQuest","tv","2026-10-14",8],
+[82,"Spider-Man: Brand New Day","movie","2026-07-31",145],
+[83,"Avengers: Doomsday","movie","2026-12-18",150]
+].map(([id,title,kind,date,len],i)=>({id,title,kind,date,len,c:i}));
+
+const ERAS=[[0,"Before Iron Man"],[4,"Iron Man to The Avengers"],[11,"After New York"],[22,"Ultron to the Snap"],[44,"After Endgame"],[70,"Deadpool & Wolverine onward"]];
+const PHASES=[["2000-01-01","Phase 1 years"],["2012-05-05","Phase 2 years"],["2016-05-06","Phase 3 years"],["2021-01-01","Phase 4 years"],["2023-02-17","Phase 5 years"],["2025-07-25","Phase 6 years"]];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const $=id=>document.getElementById(id), KEY="mcu-watchlist-v1";
+
+let S={m:new Set,d:new Set,w:new Set,order:"chrono",type:"all",hide:false};
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o){for(const k of "mdw")S[k]=new Set(o[k]);S.order=o.order;S.type=o.type;S.hide=o.hide}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({...S,m:[...S.m],d:[...S.d],w:[...S.w]}))}catch(e){}}
+
+// Picks travel in the link as three base-36 bitsets: M skips, D skips, watched.
+const pack=s=>[...s].reduce((a,i)=>a|1n<<BigInt(i),0n).toString(36);
+function unpack(str){let n=0n;for(const ch of str)n=n*36n+BigInt(parseInt(ch,36));return new Set(T.filter(t=>n>>BigInt(t.id)&1n).map(t=>t.id))}
+function readLink(){const x=/^#p=([0-9a-z]+)\.([0-9a-z]+)\.([0-9a-z]+)$/.exec(location.hash);return x&&{m:unpack(x[1]),d:unpack(x[2]),w:unpack(x[3])}}
+
+const sorted=()=>S.order==="release"?[...T].sort((a,b)=>a.date.localeCompare(b.date)||a.c-b.c):T;
+const isType=t=>S.type==="all"||(S.type==="movie")===(t.kind==="movie");
+const isDone=t=>S.w.has(t.id)||(S.m.has(t.id)&&S.d.has(t.id));
+const group=t=>S.order==="release"?PHASES.filter(p=>t.date>=p[0]).pop()[1]:ERAS.filter(e=>t.c>=e[0]).pop()[1];
+function meta(t){
+  const when=MON[+t.date.slice(5,7)-1]+" "+t.date.slice(0,4);
+  const kind={movie:"Movie",tv:"TV",short:"Short film",special:"TV special"}[t.kind];
+  const len=!t.len?"":t.kind==="movie"?`${Math.floor(t.len/60)}h ${t.len%60}m`:`${t.len} episodes`;
+  return [kind,when,len].filter(Boolean).join(", ");
+}
+function tog(k,t,label,text){const b=document.createElement("button");b.className="tog "+k;b.textContent=text;b.dataset.k=k;b.dataset.id=t.id;b.setAttribute("aria-label",`${label}: ${t.title}`);return b}
+function paint(li,t){
+  const m=S.m.has(t.id),d=S.d.has(t.id),w=S.w.has(t.id);
+  li.classList.toggle("both",m&&d);li.classList.toggle("seen",w);
+  li.querySelectorAll(".tog").forEach(b=>b.setAttribute("aria-pressed",S[b.dataset.k].has(t.id)));
+  const s=li.querySelector(".state");s.hidden=!(m||d);
+  s.className="state"+(m&&d?"":m?" m":" d");s.textContent=m&&d?"Both skipping":m?"M is skipping":"D is skipping";
+}
+function render(){
+  const list=$("list");list.textContent="";let g="",ol,n=0;
+  sorted().forEach((t,i)=>{
+    if(!isType(t)||(S.hide&&isDone(t)))return;
+    n++;const name=group(t);
+    if(name!==g){g=name;const h=document.createElement("h2");h.textContent=name;ol=document.createElement("ol");list.append(h,ol)}
+    const li=document.createElement("li");li.className="grid";li.dataset.row=t.id;
+    li.innerHTML='<span class="n"></span><div><div class="t"></div><div class="meta"></div><div class="state"></div></div>';
+    li.querySelector(".n").textContent=i+1;li.querySelector(".t").textContent=t.title;li.querySelector(".meta").textContent=meta(t);
+    li.append(tog("m",t,"M skips","M"),tog("d",t,"D skips","D"),tog("w",t,"Watched","\u2713"));
+    paint(li,t);ol.append(li);
+  });
+  if(!n){const p=document.createElement("p");p.className="empty";p.textContent="Nothing left here. Turn off Hide skipped and watched to see the full list.";list.append(p)}
+  $("shown").textContent=n+(n===1?" title":" titles");
+  for(const id of ["order","type"])$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S[id]));
+  $("hide").checked=S.hide;top_();
+}
+let nextId=null;
+function top_(){
+  const pool=sorted().filter(isType);
+  const nx=pool.find(t=>!S.w.has(t.id)&&!S.m.has(t.id)&&!S.d.has(t.id));
+  nextId=nx?nx.id:null;$("nextTitle").textContent=nx?nx.title:"You two are all caught up";
+  $("nextSeen").hidden=!nx;
+  const plan=pool.filter(t=>S.w.has(t.id)||!(S.m.has(t.id)&&S.d.has(t.id))),seen=plan.filter(t=>S.w.has(t.id)).length;
+  $("count").textContent=`${seen} of ${plan.length} watched`;
+  $("bar").style.width=(plan.length?100*seen/plan.length:0)+"%";
+}
+let undo=null,timer;
+function toast(msg,fn){const el=$("toast");el.firstElementChild.textContent=msg;undo=fn;el.lastElementChild.hidden=!fn;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,5000)}
+function flip(k,id){
+  S[k].has(id)?S[k].delete(id):S[k].add(id);save();
+  const t=T.find(t=>t.id===id),li=document.querySelector(`[data-row="${id}"]`);
+  if(S.hide&&(!li||isDone(t))){render();if(isDone(t))toast(t.title+" hidden",()=>flip(k,id))}
+  else{if(li)paint(li,t);top_()}
+}
+$("list").onclick=e=>{const b=e.target.closest(".tog");if(b)flip(b.dataset.k,+b.dataset.id)};
+$("nextSeen").onclick=()=>{const id=nextId;flip("w",id);toast("Watched: "+T.find(t=>t.id===id).title,()=>flip("w",id))};
+for(const id of ["order","type"])$(id).onclick=e=>{const b=e.target.closest("button");if(b){S[id]=b.dataset.v;save();render()}};
+$("hide").onchange=e=>{S.hide=e.target.checked;save();render()};
+$("toast").lastElementChild.onclick=()=>{$("toast").hidden=true;const f=undo;undo=null;if(f)f()};
+$("share").onclick=async()=>{
+  const url=location.href.split("#")[0]+`#p=${pack(S.m)}.${pack(S.d)}.${pack(S.w)}`;
+  if(navigator.share){try{await navigator.share({title:"Our Marvel watchlist",url});return}catch(e){if(e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(url);toast("Link copied")}catch(e){location.hash=url.split("#")[1];toast("Copy the link from the address bar")}
+};
+let incoming=null;
+function checkLink(){incoming=readLink();$("import").hidden=!incoming}
+$("import").onclick=e=>{const v=e.target.dataset.imp;if(!v||!incoming)return;
+  if(v==="all")for(const k of "mdw")S[k]=incoming[k];else if(v!=="no")S[v]=incoming[v];
+  incoming=null;$("import").hidden=true;history.replaceState(null,"",location.pathname);save();render();if(v!=="no")toast("Picks loaded")};
+addEventListener("hashchange",checkLink);
+load();render();checkLink();
+</script></body></html>
